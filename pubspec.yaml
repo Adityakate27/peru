@@ -1,0 +1,42 @@
+name: recipe_module_diss
+description: A Flutter recipe app with intentional bugs for demonstration
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=2.17.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # BUG 20: Using outdated/vulnerable package versions
+  http: ^0.13.0  # Should use latest version for security patches
+  
+  # BUG 21: Missing version constraints
+  cupertino_icons: 
+  
+  # BUG 22: Unused dependency that increases app size
+  dio: ^4.0.0
+  
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  
+  # BUG 23: Missing essential development dependencies
+  # No flutter_lints package for code quality
+
+flutter:
+  uses-material-design: true
+  
+  # BUG 24: No asset optimization or compression specified
+  assets:
+    - assets/images/
+    
+  # BUG 25: No font fallbacks specified
+  fonts:
+    - family: CustomFont
+      fonts:
+        - asset: fonts/CustomFont.ttf

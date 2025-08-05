@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.recipe_module_diss">
+
+    <!-- BUG 26: Overly broad permissions -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <!-- BUG 27: Dangerous permission without justification -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <application
+        android:label="recipe_module_diss"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        <!-- BUG 28: Debug mode enabled in production -->
+        android:debuggable="true"
+        <!-- BUG 29: Backup allowed without encryption -->
+        android:allowBackup="true"
+        <!-- BUG 30: Network security config missing -->
+        android:usesCleartextTraffic="true">
+        
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            
+            <!-- BUG 31: Intent filter too broad -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.MAIN"/>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.LAUNCHER"/>
+                <category android:name="android.intent.category.BROWSABLE" />
+                <!-- BUG 32: Insecure deep link scheme -->
+                <data android:scheme="http" />
+            </intent-filter>
+        </activity>
+        
+        <!-- BUG 33: Service exported without permission -->
+        <service
+            android:name=".BackgroundService"
+            android:exported="true" />
+            
+        <!-- BUG 34: Broadcast receiver with no protection -->
+        <receiver
+            android:name=".NotificationReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+        
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+            
+        <!-- BUG 35: API key exposed in manifest -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyDummyKeyExposedInManifest123456789" />
+    </application>
+</manifest>
